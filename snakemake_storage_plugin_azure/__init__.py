@@ -381,7 +381,7 @@ class StorageObject(
         file_path = self.local_path() if local_path is None else local_path
         blob_path = self.blob_path if blob_path is None else blob_path
         with open(str(file_path), "wb") as data:
-            data.write(self.blob_client(blob_path=blob_path).download_blob().readall())
+            self.blob_client(blob_path=blob_path).download_blob().readinto(data)
 
     @retry_decorator
     def remove(self):
